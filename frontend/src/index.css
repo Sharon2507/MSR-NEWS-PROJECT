@@ -1,0 +1,283 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =================================
+   GENERAL PAGE STYLES
+================================= */
+
+html {
+  scroll-behavior: smooth;
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background-color: #f7f4ef;
+  color: #1a1a1a;
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-headline {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+/* =================================
+   FULL-SCREEN AUTHENTICATION BACKGROUND
+================================= */
+
+.auth-page,
+.auth-background {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  box-sizing: border-box;
+  padding: 35px 6%;
+
+  background-color: #eaf1fa;
+}
+
+/* Full-screen background image */
+
+.auth-page::before,
+.auth-background::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background-image:
+    linear-gradient(
+      rgba(3, 15, 65, 0.12),
+      rgba(3, 15, 65, 0.12)
+    ),
+    url("/images/login-bg.png");
+
+  /* Cover the entire screen */
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* =================================
+   AUTHENTICATION CONTENT POSITION
+================================= */
+
+.auth-page > div,
+.auth-background > div {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 460px;
+}
+
+/* =================================
+   SHARED AUTHENTICATION CARD
+================================= */
+
+.auth-shared-card,
+.auth-card {
+  width: 100%;
+  min-height: 0;
+
+  
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+
+  box-shadow:
+    0 10px 30px rgba(0, 30, 80, 0.18),
+    0 20px 50px rgba(0, 30, 80, 0.16);
+
+  transition: box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+.auth-shared-card:hover,
+.auth-card:hover {
+  box-shadow:
+    0 18px 45px rgba(0, 30, 80, 0.24),
+    0 25px 60px rgba(0, 30, 80, 0.18);
+}
+
+/* =================================
+   AUTHENTICATION INPUTS
+================================= */
+
+.auth-shared-card input,
+.auth-shared-card select,
+.auth-card input,
+.auth-card select {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.auth-shared-card input[type="file"],
+.auth-card input[type="file"] {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 767px) {
+  .auth-page,
+  .auth-background {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    justify-content: center;
+    padding: 24px 12px;
+
+    background-color: #eaf1fa;
+  }
+
+  .auth-page > div,
+  .auth-background > div {
+    width: 100%;
+    max-width: 460px;
+  }
+
+  .auth-shared-card,
+  .auth-card {
+    min-height: 0;
+    border-radius: 18px;
+  }
+}
+
+/* =================================
+   EXISTING PROJECT ANIMATIONS
+================================= */
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+}
+
+.animate-ticker:hover {
+  animation-play-state: paused;
+}
+
+/* =================================
+   BREAKING NEWS TICKER
+================================= */
+
+.breaking-news-track {
+  display: flex;
+  width: max-content;
+  animation: breakingNewsScroll 35s linear infinite;
+  will-change: transform;
+}
+
+.breaking-news-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes breakingNewsScroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .breaking-news-track {
+    animation-duration: 28s;
+  }
+}
+
+/* =================================
+   FADE ANIMATION
+================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* =================================
+   RED PULSE ANIMATION
+================================= */
+
+@keyframes pulseRed {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulseRed {
+  animation: pulseRed 1.5s ease-in-out infinite;
+}
+
+.auth-login-content {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.auth-login-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.auth-login-content::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+.auth-login-content::-webkit-scrollbar-track {
+  background: transparent;
+}

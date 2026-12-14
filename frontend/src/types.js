@@ -1,0 +1,35 @@
+export const DISTRICTS = [
+    'Hyderabad',
+    'Warangal',
+    'Nizamabad',
+    'Karimnagar',
+    'Khammam',
+    'Ranga Reddy',
+    'Medak',
+    'Mahabubnagar',
+    'Adilabad',
+    'Nalgonda',
+];
+export const LOCATIONS = [
+    'Telangana',
+    'Andhra Pradesh',
+    'National',
+    'South India',
+    'World',
+];
+export const CATEGORIES = [
+    'Home',
+    'Latest News',
+    'Politics',
+    'Sports',
+    'Finance',
+    'Business',
+    'Education',
+    'Health',
+    'Entertainment',
+    'Cinema',
+    'Technology',
+    'Local News',
+    'District News',
+    'Headlines',
+];
